@@ -15,6 +15,10 @@
 .logo{
  height: 100px;
 }
+.wall{
+  width: 40vw;
+  height: 100vh;
+}
 .signupBtn{
   color: white;
   background-color:#26a7de;

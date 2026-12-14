@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <main className={styles.container}>
       <div className={styles.left}>
-        <img src='' alt='' className=''/>
+        <img src='/wallgraff.jpg' alt='wallgraff' className={styles.wall}/>
       </div>
       <div className={styles.right}>
         <img src="/logo.png" alt="Logo" className={styles.logo} />
