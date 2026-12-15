@@ -1,0 +1,64 @@
+.container {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  min-height: 100vh;
+}
+
+.left {
+  background-size: cover;
+  background-image: url('/wallgraff.jpg');
+  display: flex;
+ align-items: center;
+ justify-content: center;
+}
+
+
+.right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #15202b;
+  color: white;
+  padding: 50px;
+}
+.logowall{
+ width: 50%;
+}
+
+.logo{
+  height: 100px;
+  width: 100px;
+}
+.signupBtn{
+  color: white;
+  background-color:#26a7de;
+  border-radius: 20px;
+  height: 30px;
+  width: 300px;
+}
+.signinBtn{
+  color: #26a7de;
+  background-color:transparent;
+  border-color: white;
+  border-radius: 20px;
+  height: 30px;
+  width: 300px;
+}
+
+.overlay {
+  position: fixed;   /* collé à l'écran, même si on scrolle */
+  inset: 0;          /* top/right/bottom/left = 0 : couvre tout l'écran */
+  background-color: rgba(91, 112, 131, 0.4); /* fond semi-transparent */
+  display: flex;
+  align-items: center;     /* centre la boîte verticalement */
+  justify-content: center; /* et horizontalement */
+  z-index: 10;       /* passe au-dessus du reste */
+}
+
+.modal {
+  position: relative; /* pour placer la croix en absolute dedans */
+  background-color: #15202b;
+  border-radius: 16px;
+  padding: 40px;
+  width: 500px;
+}
