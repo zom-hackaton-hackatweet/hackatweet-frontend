@@ -10,7 +10,7 @@ export default function SignIn({ closeModal }) {
   const [error, setError] = useState('');
 
   const handleConnection = () => {
-    fetch('http://localhost:3000/users/signin', {
+    fetch(process.env.NEXT_PUBLIC_BACKEND + '/users/signin', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ username: signInUsername, password: signInPassword }),

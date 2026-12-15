@@ -10,7 +10,7 @@ export default function SignUp({ closeModal }) {
   const [error, setError] = useState('');
 
   const handleRegister = () => {
-    fetch('http://localhost:3000/users/signup', {
+    fetch(process.env.NEXT_PUBLIC_BACKEND + '/users/signup', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
