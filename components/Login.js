@@ -25,7 +25,7 @@ const [openModal, setOpenModal] = useState(null);
   <div className={styles.overlay} onClick={() => setOpenModal(null)}>
     <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
       <button onClick={() => setOpenModal(null)}>✕</button>
-      {openModal === 'signup' ? <SignUp /> : <SignIn />}
+      {openModal === 'SignUp' ? <SignUp /> : <SignIn />}
     </div>
   </div>
 )}

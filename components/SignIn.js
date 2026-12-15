@@ -1,3 +1,32 @@
+import { useState } from 'react';
+
 export default function SignIn() {
-  return <p>Formulaire Sign in</p>;
+  const [signInUsername, setSignInUsername] = useState('');
+  const [signInPassword, setSignInPassword] = useState('');
+  const [error, setError] = useState('');
+
+  const handleConnection = () => {
+    fetch('http://localhost:3000/users/signin', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ username: signInUsername, password: signInPassword }),
+})
+  .then(response => response.json())
+  .then(data => {
+    if (data.result) {
+    } else {
+      setError(data.error);
+    }
+  });
+  };
+
+  return (
+ <div>
+      <p>Sign-in</p>
+      <input type='text' placeholder='Username' id='signinUsername' onChange={(e) =>setSignInUsername(e.target.value)} value={signInUsername} />
+      <input type='password' placeholder='Password' id='signinPassword' onChange={(e) =>setSignInPassword(e.target.value)} value={signInPassword}  />
+      {error && <p>{error}</p>}
+      <button onClick={() => handleConnection()}>Connect</button>
+    </div>
+  );
 }
