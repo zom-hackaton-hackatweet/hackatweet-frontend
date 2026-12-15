@@ -22,7 +22,7 @@ export default function SignIn() {
 
   return (
  <div>
-      <p>Sign-in</p>
+      <p>Connect to Hackatweet</p>
       <input type='text' placeholder='Username' id='signinUsername' onChange={(e) =>setSignInUsername(e.target.value)} value={signInUsername} />
       <input type='password' placeholder='Password' id='signinPassword' onChange={(e) =>setSignInPassword(e.target.value)} value={signInPassword}  />
       {error && <p>{error}</p>}
