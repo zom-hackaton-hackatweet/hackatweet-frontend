@@ -1,6 +1,9 @@
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { login } from '../reducers/user';
 
-export default function SignUp() {
+export default function SignUp({ closeModal }) {
+  const dispatch = useDispatch()
   const [signUpFirstname, setSignUpFirstname] = useState('');
   const [signUpUsername, setSignUpUsername] = useState('');
   const [signUpPassword, setSignUpPassword] = useState('');
@@ -19,7 +22,10 @@ export default function SignUp() {
       .then(response => response.json())
       .then(data => {
         if (data.result) {
-          // enregistrer l'utilisateur + rediriger (à faire)
+          dispatch(login({ username: signUpUsername, token: data.token }));
+            setSignUpUsername('');
+            setSignUpPassword('');
+            closeModal();
         } else {
           setError(data.error);
         }

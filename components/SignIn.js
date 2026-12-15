@@ -1,6 +1,10 @@
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import {login} from '../reducers/user'
 
-export default function SignIn() {
+export default function SignIn({ closeModal }) {
+
+  const dispatch = useDispatch()
   const [signInUsername, setSignInUsername] = useState('');
   const [signInPassword, setSignInPassword] = useState('');
   const [error, setError] = useState('');
@@ -14,6 +18,10 @@ export default function SignIn() {
   .then(response => response.json())
   .then(data => {
     if (data.result) {
+            dispatch(login({ username: signInUsername, token: data.token }));
+            setSignInUsername('');
+            setSignInPassword('');
+            closeModal();
     } else {
       setError(data.error);
     }
