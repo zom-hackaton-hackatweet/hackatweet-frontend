@@ -8,6 +8,7 @@ import user from '../reducers/tweets';
 
 const store = configureStore({ reducer: { user, tweets } });
 
+
 function App({ Component, pageProps }) {
   return (
     <Provider store={store}>
