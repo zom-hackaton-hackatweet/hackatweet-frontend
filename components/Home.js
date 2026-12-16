@@ -29,11 +29,10 @@ function Home() {
       <div className={styles.middleSection}>
         <h2 className={styles.title}>Home</h2>
         <Tweet />
-        
+        <LastTweets />
       </div>
 
       <div className={styles.rightSection}>
-        <h2 className={styles.title}>Trends</h2>
         <Trends />
       </div>
     </div>
