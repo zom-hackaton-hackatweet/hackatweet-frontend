@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import {login} from '../reducers/user'
+import { useRouter } from 'next/router';
 
 export default function SignIn({ closeModal }) {
 
@@ -8,6 +9,7 @@ export default function SignIn({ closeModal }) {
   const [signInUsername, setSignInUsername] = useState('');
   const [signInPassword, setSignInPassword] = useState('');
   const [error, setError] = useState('');
+  const router = useRouter();
 
   const handleConnection = () => {
     fetch(process.env.NEXT_PUBLIC_BACKEND + '/users/signin', {
@@ -18,10 +20,11 @@ export default function SignIn({ closeModal }) {
   .then(response => response.json())
   .then(data => {
     if (data.result) {
-            dispatch(login({ username: signInUsername, token: data.token }));
+            dispatch(login({ username: signInUsername, token: data.token, firstname: data.firstname }));
             setSignInUsername('');
             setSignInPassword('');
             closeModal();
+            router.push('/home');
     } else {
       setError(data.error);
     }
