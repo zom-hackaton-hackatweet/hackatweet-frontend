@@ -1,5 +1,6 @@
 import styles from '../styles/Home.module.css';
 import Tweet from './Tweet';
+import Trends from './Trends';
 import LastTweets from './LastTweets'
 import { useState } from 'react';
 
