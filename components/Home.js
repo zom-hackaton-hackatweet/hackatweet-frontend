@@ -3,8 +3,12 @@ import Tweet from './Tweet';
 import Trends from './Trends';
 import LastTweets from './LastTweets'
 import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+//import { addUserInfosToStore } from '../reducers/user';
 
 function Home() {
+	const user = useSelector((state) => state.user.value);
+	//const dispatch = useDispatch();
 
 
 
@@ -16,8 +20,8 @@ function Home() {
         <div className={styles.user}>
           <img src="avatar.png" alt="Avatar" className={styles.avatar} />
           <div>
-            <p className={styles.firstname}>John</p>
-            <p className={styles.username}>@JohnCena</p>
+            <p className={styles.firstname}>{user.firstname}</p>
+            <p className={styles.username}>{user.username}</p>
           </div>
         </div>
       </div>
