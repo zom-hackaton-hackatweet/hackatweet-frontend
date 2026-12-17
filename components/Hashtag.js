@@ -22,14 +22,12 @@ function Hashtag() {
     router.push('/');
   };
 
-  // Synchronise la barre de recherche avec l'URL
+  // Quand le hashtag de l'URL change, on l'affiche dans la barre de recherche
   useEffect(() => {
     if (hashtag) {
-      setSearch('#' + hashtag);   // ex: "react" devient "#react"
-    } else {
-      setSearch('');              // pas de hashtag : barre vide
+      setSearch('#' + hashtag);
     }
-  }, [hashtag]); // uniquement quand le hashtag de l'URL change
+  }, [hashtag]);
 
   const handleSearch = () => {
     const name = search.trim().replace(/^#+/, '');
