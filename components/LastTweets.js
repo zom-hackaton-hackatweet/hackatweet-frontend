@@ -10,30 +10,30 @@ function LastTweets( props ) {
   const [tweetsDB, setTweetsDB] = useState( [] );
 	const user = useSelector((state) => state.user.value);
 
+	// props.hashtag (sans '#') : si fourni, ne garde que les tweets contenant #hashtag
 	useEffect( () => {
     const fetchTweets = async () => {
-      let tws = {};
-      if ( props.withHashtagId && ( user.hashtagId.length === user.hashtagIdLen ) ) {
-        tws = await fetch( process.env.NEXT_PUBLIC_BACKEND + '/trends/byid', {
-          method: 'GET',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ _id: user.hashtagId }),
-        } );
-      } else {
-        tws = await fetch( process.env.NEXT_PUBLIC_BACKEND + '/tweets' );
-      }
+      const tws = await fetch( process.env.NEXT_PUBLIC_BACKEND + '/tweets' );
       const twsObj= await tws.json();
       if (twsObj.result) {
-        setTweetsDB( twsObj.tweets );
+        let list = twsObj.tweets;
+        if ( props.hashtag ) {
+          const escaped = props.hashtag.replace( /[.*+?^${}()|[\]\\]/g, '\\$&' );
+          const regex = new RegExp( `#${escaped}(?![\\w])`, 'i' );
+          list = list.filter( tw => regex.test( tw.content ) );
+        }
+        setTweetsDB( list );
       }
     }
 
     fetchTweets();
-	}, []);
+	}, [props.hashtag]);
 
   const tweetsList = useSelector((state) => state.tweets.value);
 
-  let tweets = <p>No tweets</p>;
+  let tweets = props.hashtag
+    ? <p>No tweets found with #{props.hashtag}</p>
+    : <p>No tweets</p>;
   if (tweetsDB.length > 0) {
     tweets = tweetsDB.map( (tw,i) => { return (
       <div key={i}>
