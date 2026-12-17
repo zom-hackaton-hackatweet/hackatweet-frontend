@@ -17,8 +17,12 @@ function Hashtag() {
 
   // Synchronise la barre de recherche avec l'URL
   useEffect(() => {
-    setSearch(hashtag ? '#' + hashtag : '');
-  }, [hashtag]);
+    if (hashtag) {
+  setSearch('#' + hashtag);   // ex: "react" devient "#react"
+} else {
+  setSearch('');              // pas de hashtag : barre vide
+}
+  })
 
   const handleSearch = () => {
     const name = search.trim().replace(/^#+/, '');
