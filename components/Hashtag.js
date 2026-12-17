@@ -15,6 +15,7 @@ function Hashtag() {
   const hashtag = router.query.hashtag || '';
 
   const [search, setSearch] = useState('');
+  const [error, setError] = useState('');
   const dispatch = useDispatch();
 
   const handleLogout = () => {
@@ -31,9 +32,12 @@ function Hashtag() {
 
   const handleSearch = () => {
     const name = search.trim().replace(/^#+/, '');
-    if (name) {
-      router.push(`/hashtag/${encodeURIComponent(name)}`);
+    if (!name) {
+      setError('Please enter a hashtag');
+      return;
     }
+    setError('');
+    router.push(`/hashtag/${encodeURIComponent(name)}`);
   };
 
   return (
@@ -63,9 +67,13 @@ function Hashtag() {
           className={styles.search}
           placeholder="#hashtag"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setError('');
+          }}
           onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
         />
+        {error && <p className={styles.error}>{error}</p>}
         {hashtag && <LastTweets hashtag={hashtag} />}
       </div>
 

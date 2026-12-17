@@ -108,3 +108,9 @@
   height: 100vh;
   overflow-y: auto;
 }
+
+.error {
+  color: #e0245e;
+  font-size: 14px;
+  margin: 8px 0;
+}
