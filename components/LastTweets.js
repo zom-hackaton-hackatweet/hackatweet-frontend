@@ -38,7 +38,34 @@ function LastTweets( props ) {
     fetchTweets();
 	}, []);
 
-  const tweetsList = useSelector((state) => state.tweets.value);
+
+  const handleLikeClick = async ( _id ) => {
+    const tws = await fetch( process.env.NEXT_PUBLIC_BACKEND + '/tweets/byid', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ _id, token: user.token }),
+    } );
+    const twsObj= await tws.json();
+    if ( twsObj.result ) {
+      setTweetsDB( tweetsDB.map( (tw) => {
+        return ( tw._id === _id ) ? { ...tw, likes: twsObj.likes }: tw;
+      } ) );
+    }
+  }
+
+
+  const handleDeleteClick = async ( _id ) => {
+    const tws = await fetch( process.env.NEXT_PUBLIC_BACKEND + '/tweets/byid', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ _id, token: user.token }),
+    } );
+    const twsObj= await tws.json();
+    if ( twsObj.result ) {
+      setTweetsDB( tweetsDB.filter( (tw) => { return ( tw._id !== _id ); } ) );
+    }
+  }
+
 
   let tweets = <p>No tweets</p>;
   if (tweetsDB.length > 0) {
@@ -50,13 +77,13 @@ function LastTweets( props ) {
         <span>{tw.date}</span>
         <p>{tw.content}</p>
 				<FontAwesomeIcon icon={faHeart}
-          //onClick={() => handleBookmarkClick()}
+          onClick={() => handleLikeClick( tw._id )}
           style={{ 'color': tw.likes.includes( user.username ) ? 'red' : 'black' }}
           //className={styles.bookmarkIcon}
         />
         <span>{tw.likes.length}</span>
   			{ ( user.username === tw.owner.username ) && <FontAwesomeIcon icon={faTrashCan}
-          //onClick={() => handleBookmarkClick()}
+          onClick={() => handleDeleteClick( tw._id )}
           //style={iconStyle}
           //className={styles.bookmarkIcon}
         /> }
