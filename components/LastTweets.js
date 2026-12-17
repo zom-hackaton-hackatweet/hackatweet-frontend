@@ -14,11 +14,18 @@ function LastTweets( props ) {
     const fetchTweets = async () => {
       let tws = {};
       if ( props.withHashtagId && ( user.hashtagId.length === user.hashtagIdLen ) ) {
-        tws = await fetch( process.env.NEXT_PUBLIC_BACKEND + '/trends/byid', {
+        tws = await fetch( process.env.NEXT_PUBLIC_BACKEND + '/trends/id/' + user.hashtagId, {
           method: 'GET',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ _id: user.hashtagId }),
         } );
+        const twsObj= await tws.json();
+        if ( twsObj.result ) {
+          const idlist = twsObj.trend.tweet_ids;
+          tws = await fetch( process.env.NEXT_PUBLIC_BACKEND + '/tweets?ids=' + idlist.join(','), {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/json' },
+          } );
+        }
       } else {
         tws = await fetch( process.env.NEXT_PUBLIC_BACKEND + '/tweets' );
       }
