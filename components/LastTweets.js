@@ -1,7 +1,8 @@
 import styles from '../styles/LastTweets.module.css';
 import { useSelector } from 'react-redux';
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
+import Link from 'next/link';
+import moment from 'moment';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart , faTrashCan } from '@fortawesome/free-solid-svg-icons';
 
@@ -31,42 +32,46 @@ function LastTweets( props ) {
 
   const tweetsList = useSelector((state) => state.tweets.value);
 
+  // Découpe le texte pour afficher les #hashtags en bleu et cliquables
+  const formatContent = (content) =>
+    content.split( /(#\w+)/g ).map( (part, i) =>
+      part.startsWith('#')
+        ? <Link key={i} href={`/hashtag/${encodeURIComponent(part.slice(1))}`}>
+            <a className={styles.hashtag}>{part}</a>
+          </Link>
+        : part
+    );
+
   let tweets = props.hashtag
-    ? <p>No tweets found with #{props.hashtag}</p>
-    : <p>No tweets</p>;
+    ? <p className={styles.empty}>No tweets found with #{props.hashtag}</p>
+    : <p className={styles.empty}>No tweets</p>;
   if (tweetsDB.length > 0) {
     tweets = tweetsDB.map( (tw,i) => { return (
-      <div key={i}>
-        <Image src="/avatar.png" alt="Avatar" width={64} height={64} className={styles.avatar} />
-        <span>{tw.owner.firstname}</span>
-        <span>@{tw.owner.username}</span>
-        <span>{tw.date}</span>
-        <p>{tw.content}</p>
-				<FontAwesomeIcon icon={faHeart}
-          //onClick={() => handleBookmarkClick()}
-          style={{ 'color': tw.likes.includes( user.username ) ? 'red' : 'black' }}
-          //className={styles.bookmarkIcon}
-        />
-        <span>{tw.likes.length}</span>
-  			{ ( user.username === tw.owner.username ) && <FontAwesomeIcon icon={faTrashCan}
-          //onClick={() => handleBookmarkClick()}
-          //style={iconStyle}
-          //className={styles.bookmarkIcon}
-        /> }
+      <div key={i} className={styles.tweet}>
+        <div className={styles.header}>
+          <img src="/avatar.png" alt="Avatar" className={styles.avatar} />
+          <span className={styles.firstname}>{tw.owner.firstname}</span>
+          <span className={styles.meta}>@{tw.owner.username} · {moment(tw.date).fromNow(true)}</span>
+        </div>
+        <p className={styles.content}>{formatContent(tw.content)}</p>
+        <div className={styles.actions}>
+          <FontAwesomeIcon icon={faHeart}
+            className={styles.icon}
+            style={{ 'color': tw.likes.includes( user.username ) ? '#e0245e' : 'white' }}
+          />
+          <span>{tw.likes.length}</span>
+          { ( user.username === tw.owner.username ) && <FontAwesomeIcon icon={faTrashCan}
+            className={styles.delete}
+          /> }
+        </div>
       </div>
     ) } )
   }
 
   return (
     <div className={styles.container}>
-      <div className={styles.header}>
-        {tweets}
-      </div>
-      <div className={styles.actions}>
-
-      </div>
+      {tweets}
     </div>
-
   );
 }
 

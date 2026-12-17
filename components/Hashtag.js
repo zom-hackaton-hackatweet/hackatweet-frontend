@@ -4,7 +4,8 @@ import LastTweets from './LastTweets';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { logout } from '../reducers/user';
 
 // Page hashtag : même structure que Home, avec une barre de recherche
 // et la liste des tweets du hashtag sélectionné au milieu
@@ -14,15 +15,21 @@ function Hashtag() {
   const hashtag = router.query.hashtag || '';
 
   const [search, setSearch] = useState('');
+  const dispatch = useDispatch();
+
+  const handleLogout = () => {
+    dispatch(logout());
+    router.push('/');
+  };
 
   // Synchronise la barre de recherche avec l'URL
   useEffect(() => {
     if (hashtag) {
-  setSearch('#' + hashtag);   // ex: "react" devient "#react"
-} else {
-  setSearch('');              // pas de hashtag : barre vide
-}
-  })
+      setSearch('#' + hashtag);   // ex: "react" devient "#react"
+    } else {
+      setSearch('');              // pas de hashtag : barre vide
+    }
+  }, [hashtag]); // uniquement quand le hashtag de l'URL change
 
   const handleSearch = () => {
     const name = search.trim().replace(/^#+/, '');
@@ -36,15 +43,18 @@ function Hashtag() {
       <div className={styles.leftSection}>
         <Link href="/home">
           <a>
-            <img src="/twitter-logo.png" alt="Logo" className={styles.logo} />
+            <img src="/logo.png" alt="Logo" className={styles.logo} />
           </a>
         </Link>
-        <div className={styles.user}>
-          <img src="/avatar.png" alt="Avatar" className={styles.avatar} />
-          <div>
-            <p className={styles.firstname}>{user.firstname}</p>
-            <p className={styles.username}>{user.username}</p>
+        <div>
+          <div className={styles.user}>
+            <img src="/avatar.png" alt="Avatar" className={styles.avatar} />
+            <div>
+              <p className={styles.firstname}>{user.firstname}</p>
+              <p className={styles.username}>@{user.username}</p>
+            </div>
           </div>
+          <button className={styles.logout} onClick={handleLogout}>Logout</button>
         </div>
       </div>
 

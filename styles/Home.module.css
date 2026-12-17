@@ -1,18 +1,110 @@
+/* Layout 3 colonnes : menu à gauche, fil au centre, tendances à droite */
 .container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.3fr;
   min-height: 100vh;
-  padding: 4rem 0;
+  background-color: #151d27;
+  color: white;
+  font-size: 0.85rem;
 }
 
-.title {
-  line-height: 1.15;
-  font-size: 4rem;
+/* ---------- Colonne gauche ---------- */
+.leftSection {
+  position: sticky;   /* reste visible quand on scrolle le fil */
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* logo en haut, user en bas */
+  padding: 25px 30px;
+  border-right: 1px solid #2f3b47;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  cursor: pointer;
 }
 
 .user {
-  
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.firstname {
+  margin: 0 0 4px 0;
+  font-weight: bold;
+}
+
+.username {
+  margin: 0;
+  color: #8899a6;
+}
+
+.logout {
+  margin-top: 10px;
+  padding: 4px 14px;
+  border: 1px solid #2f3b47;
+  border-radius: 20px;
+  background-color: #1e2732;
+  color: #8899a6;
+  font-family: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.logout:hover {
+  color: white;
+  border-color: #8899a6;
+}
+
+/* ---------- Colonne centrale ---------- */
+.middleSection {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  border-right: 1px solid #2f3b47;
+}
+
+.title {
+  margin: 0;
+  padding: 25px 15px 15px;
+  font-size: 1.1rem;
+  line-height: 1.15;
+}
+
+/* barre de recherche (page Hashtag) */
+.search {
+  align-self: center;
+  width: 80%;
+  margin: 5px 0 20px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 20px;
+  background-color: #1e2732;
+  color: white;
+  font-family: inherit;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.search:focus {
+  box-shadow: 0 0 0 1px #3283d3;
+}
+
+/* ---------- Colonne droite ---------- */
+.rightSection {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
