@@ -31,8 +31,8 @@ function Tweet() {
         _id: data._id,
         content,
         date: new Date().toISOString(),
-        owner_id: {firstname: user.firstname, username: user.username},
-        liked_ids: []
+        owner: {firstname: user.firstname, username: user.username},
+        likes: []
       }));
       setContentText('');
     })
