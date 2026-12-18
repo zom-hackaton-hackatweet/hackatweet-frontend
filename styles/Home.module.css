@@ -12,7 +12,9 @@
   font-size: 4rem;
 }
 
-.user {
-  
-}
+.leftSection { 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: 
+  space-between; }
 

@@ -17,6 +17,9 @@ function Home() {
     router.push('/');
   };
 
+  useEffect(() => { 
+    if (!user.token) router.push('/'); }, [user.token]);
+
   return (
     <div className={styles.container}>
       <div className={styles.leftSection}>
@@ -25,7 +28,7 @@ function Home() {
             <img src="/logo.png" alt="Logo" className={styles.logo} />
           </a>
         </Link>
-        <div>
+        <div className={styles.userBlock}>
           <div className={styles.user}>
             <img src="/avatar.png" alt="Avatar" className={styles.avatar} />
             <div>
