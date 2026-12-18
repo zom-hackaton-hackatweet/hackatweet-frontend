@@ -18,7 +18,7 @@ function Tweet() {
 
     if(!content || !user.token) return;
 
-    fetch('https://hackatweet-backend-zom.vercel.app/tweets'), {
+    fetch(process.env.NEXT_PUBLIC_BACKEND + '/tweets'), {
       method: 'POST',
       headers: {'Content-type': 'application/json'},
       body: JSON.stringify({content, token: user.token})
