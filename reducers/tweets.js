@@ -10,7 +10,7 @@ export const tweetsSlice = createSlice({
 	initialState,
 	reducers: {
 		setTweets: (state,action) => {
-			state.value.action.payload;
+			state.value = action.payload;
 		},
 		addTweet: (state, action) => {
 			state.value.unshift(action.payload);
