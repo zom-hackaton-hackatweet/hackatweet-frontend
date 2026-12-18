@@ -9,7 +9,7 @@ export const tweetsSlice = createSlice({
 	initialState,
 	reducers: {
 		addTweet: (state, action) => {
-			state.value.push(action.payload);
+			state.value.unshift(action.payload);
 		},
 		deleteTweet: (state, action) => {
 			state.value = state.value.filter(tweet => tweet._id !== action.payload._id);

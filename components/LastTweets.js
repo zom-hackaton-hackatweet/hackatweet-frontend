@@ -30,7 +30,34 @@ function LastTweets( props ) {
     fetchTweets();
 	}, [props.hashtag]);
 
-  const tweetsList = useSelector((state) => state.tweets.value);
+
+  const handleLikeClick = async ( _id ) => {
+    const tws = await fetch( process.env.NEXT_PUBLIC_BACKEND + '/tweets/byid', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ _id, token: user.token }),
+    } );
+    const twsObj= await tws.json();
+    if ( twsObj.result ) {
+      setTweetsDB( tweetsDB.map( (tw) => {
+        return ( tw._id === _id ) ? { ...tw, likes: twsObj.likes }: tw;
+      } ) );
+    }
+  }
+
+
+  const handleDeleteClick = async ( _id ) => {
+    const tws = await fetch( process.env.NEXT_PUBLIC_BACKEND + '/tweets/byid', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ _id, token: user.token }),
+    } );
+    const twsObj= await tws.json();
+    if ( twsObj.result ) {
+      setTweetsDB( tweetsDB.filter( (tw) => { return ( tw._id !== _id ); } ) );
+    }
+  }
+
 
   // Découpe le texte pour afficher les #hashtags en bleu et cliquables
   const formatContent = (content) =>

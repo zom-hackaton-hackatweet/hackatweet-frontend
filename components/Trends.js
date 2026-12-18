@@ -1,13 +1,13 @@
 import styles from '../styles/Trends.module.css';
-//import { useDispatch, useSelector } from 'react-redux';
-//import { addUserInfosToStore } from '../reducers/user';
+import { useDispatch, useSelector } from 'react-redux';
+import { addHashtagId } from '../reducers/user';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 
 function Trends() {
-	//const dispatch = useDispatch();
-  //const user = useSelector((state) => state.user.value);
+	const dispatch = useDispatch();
+  const user = useSelector((state) => state.user.value);
 
   const [trends, setTrends] = useState( [] );
 
