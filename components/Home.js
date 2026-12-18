@@ -1,28 +1,39 @@
 import styles from '../styles/Home.module.css';
 import Tweet from './Tweet';
 import Trends from './Trends';
-import LastTweets from './LastTweets'
-import { useState } from 'react';
+import LastTweets from './LastTweets';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { useDispatch, useSelector } from 'react-redux';
-//import { addUserInfosToStore } from '../reducers/user';
+import { logout } from '../reducers/user';
 
 function Home() {
-	const user = useSelector((state) => state.user.value);
-	//const dispatch = useDispatch();
+  const user = useSelector((state) => state.user.value);
+  const dispatch = useDispatch();
+  const router = useRouter();
 
-
+  const handleLogout = () => {
+    dispatch(logout());
+    router.push('/');
+  };
 
   return (
-
- <div className={styles.container}>
+    <div className={styles.container}>
       <div className={styles.leftSection}>
-        <img src="twitter-logo.png" alt="Logo" className={styles.logo} />
-        <div className={styles.user}>
-          <img src="avatar.png" alt="Avatar" className={styles.avatar} />
-          <div>
-            <p className={styles.firstname}>{user.firstname}</p>
-            <p className={styles.username}>{user.username}</p>
+        <Link href="/home">
+          <a>
+            <img src="/logo.png" alt="Logo" className={styles.logo} />
+          </a>
+        </Link>
+        <div>
+          <div className={styles.user}>
+            <img src="/avatar.png" alt="Avatar" className={styles.avatar} />
+            <div>
+              <p className={styles.firstname}>{user.firstname}</p>
+              <p className={styles.username}>@{user.username}</p>
+            </div>
           </div>
+          <button className={styles.logout} onClick={handleLogout}>Logout</button>
         </div>
       </div>
 
