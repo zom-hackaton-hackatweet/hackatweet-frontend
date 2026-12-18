@@ -18,7 +18,7 @@ function Tweet() {
 
     if(!content || !user.token) return;
 
-    fetch('https://hackatweet-backend-zom.vercel.app/tweets'), {
+    fetch(process.env.NEXT_PUBLIC_BACKEND + '/tweetss'), {
       method: 'POST',
       headers: {'Content-type': 'application/json'},
       body: JSON.stringify({content, token: user.token})
@@ -31,8 +31,8 @@ function Tweet() {
         _id: data._id,
         content,
         date: new Date().toISOString(),
-        owner_id: {firstname: user.firstname, username: user.username},
-        liked_ids: []
+        owner: {firstname: user.firstname, username: user.username},
+        likes: []
       }));
       setContentText('');
     })
