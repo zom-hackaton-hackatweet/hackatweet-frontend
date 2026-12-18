@@ -1,0 +1,38 @@
+.main {
+  padding: 25px 0 15px 15px;
+}
+
+.title {
+  margin: 0 0 15px 0;
+  font-size: 1.1rem;
+}
+
+/* encadré qui contient la liste des tendances */
+.box {
+  background-color: #1e2732;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.trend {
+  display: block;
+  padding: 12px 15px;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.trend:hover {
+  background-color: #253040;
+}
+
+.hashtag {
+  margin: 0 0 6px 0;
+  font-weight: bold;
+}
+
+.count {
+  margin: 0;
+  color: #8899a6;
+  font-size: 0.65rem;
+}

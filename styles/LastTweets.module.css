@@ -1,28 +1,67 @@
 .container {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  padding: 4rem 0;
+  border-top: 1px solid #2f3b47;
+}
+
+.tweet {
+  padding: 15px;
+  border-bottom: 1px solid #2f3b47;
 }
 
 .header {
-  
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
 
+.firstname {
+  font-weight: bold;
+}
+
+.meta {
+  color: #8899a6;
 }
 
 .content {
+  margin: 15px 0;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
 
+.hashtag {
+  color: #3283d3;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hashtag:hover {
+  text-decoration: underline;
 }
 
 .actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 
+.icon {
+  cursor: pointer;
 }
 
 .delete {
-    
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+.empty {
+  padding: 15px;
+  color: #8899a6;
 }

@@ -1,0 +1,65 @@
+/* Contenu des modales SignUp / SignIn */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  color: white;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+}
+
+.title {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #2f3b47;
+  border-radius: 6px;
+  background-color: transparent;
+  color: white;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #26a7de; /* bordure bleue quand on écrit dedans */
+}
+
+.error {
+  margin: 0;
+  color: #f4212e;
+  font-size: 0.9rem;
+}
+
+.button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 20px;
+  background-color: white;
+  color: #15202b;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #d9d9d9;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
