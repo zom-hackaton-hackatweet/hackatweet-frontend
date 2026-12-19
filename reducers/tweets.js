@@ -16,6 +16,7 @@ export const tweetsSlice = createSlice({
 		},
 		deleteTweet: (state, action) => {
 			state.value = state.value.filter(tweet => tweet._id !== action.payload._id);
+			
 		},
 		updateLikes: (state, action) => {
 			const tweet = state.value.find(t => t._id === action.payload._id);

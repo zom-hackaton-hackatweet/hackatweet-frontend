@@ -8,7 +8,7 @@ import Link from 'next/link';
 function Trends() {
 	const dispatch = useDispatch();
   const user = useSelector((state) => state.user.value);
-
+  const tweet = useSelector((state) => state.tweets.value)
   const [trends, setTrends] = useState( [] );
 
 	useEffect( () => {
@@ -21,27 +21,8 @@ function Trends() {
     }
 
     fetchTrends();
-	}, []);
-/*
-	const handleClick = () => {
-		fetch('http://localhost:3000/users/signup', {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-			},
-			body: JSON.stringify({ username: usernameInput }),
-		})
-			.then(response => response.json())
-			.then(userData => {
-				// Write your code here
-				dispatch( addUserInfosToStore( {
-					username: usernameInput,
-					token: userData.newUserInfos.token, }
- 				) );
-				setUsernameInput('');
-			});
-	};
-*/
+	}, [tweet]);
+
   // Au clic sur un hashtag : redirection vers /hashtag/<nom> (sans le '#')
   const trds = trends.map( (trd, idx) => {
     const name = String( trd.hashtag ).replace( /^#+/, '' );
