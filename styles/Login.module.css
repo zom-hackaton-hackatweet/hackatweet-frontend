@@ -61,4 +61,23 @@
   border-radius: 16px;
   padding: 40px;
   width: 500px;
+  max-width: 90vw; /* reste lisible sur petit écran */
+}
+
+.closeBtn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
 }

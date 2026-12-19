@@ -2,6 +2,7 @@ import styles from '../styles/Trends.module.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { addHashtagId } from '../reducers/user';
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 
 function Trends() {
@@ -41,20 +42,26 @@ function Trends() {
 			});
 	};
 */
-  const trds = trends.map( (trd, idx) => (
-    <div key={idx}>
-      <p>{trd.hashtag}</p>
-      <p>{trd.tweets_nb} tweets</p>
-    </div>
-  ) );
+  // Au clic sur un hashtag : redirection vers /hashtag/<nom> (sans le '#')
+  const trds = trends.map( (trd, idx) => {
+    const name = String( trd.hashtag ).replace( /^#+/, '' );
+    return (
+      <Link key={idx} href={`/hashtag/${encodeURIComponent(name)}`}>
+        <a className={styles.trend}>
+          <p className={styles.hashtag}>#{name}</p>
+          <p className={styles.count}>{trd.tweets_nb} {trd.tweets_nb > 1 ? 'Tweets' : 'Tweet'}</p>
+        </a>
+      </Link>
+    );
+  } );
 
   return (
-    <div>
-      <main className={styles.main}>
-        <h1 className={styles.title}>Trends</h1>
+    <main className={styles.main}>
+      <h2 className={styles.title}>Trends</h2>
+      <div className={styles.box}>
         { trds }
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
 
