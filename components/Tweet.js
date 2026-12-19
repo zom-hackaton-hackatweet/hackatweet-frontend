@@ -18,11 +18,11 @@ function Tweet() {
 
     if(!content || !user.token) return;
 
-    fetch(process.env.NEXT_PUBLIC_BACKEND + '/tweets'), {
+    fetch(process.env.NEXT_PUBLIC_BACKEND + '/tweets', {
       method: 'POST',
       headers: {'Content-type': 'application/json'},
       body: JSON.stringify({content, token: user.token})
-    }
+    })
     .then(response => response.json())
     .then(data => {
       if(!data.result) return;
