@@ -35,7 +35,6 @@ function Home() {
           </div>
           <button className={styles.logout} onClick={handleLogout}>Logout</button>
         </div>
-        <button className={styles.logout} onClick={handleLogout}>Logout</button>
       </div>
 
       <div className={styles.middleSection}>
