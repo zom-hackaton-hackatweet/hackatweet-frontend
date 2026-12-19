@@ -17,8 +17,8 @@ function Home() {
     router.push('/');
   };
 
-  useEffect(() => { 
-    if (!user.token) router.push('/'); }, [user.token]);
+ /* useEffect(() => { 
+    if (!user.token) router.push('/'); }, [user.token]);*/
 
   return (
     <div className={styles.container}>
